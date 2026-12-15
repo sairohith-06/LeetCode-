@@ -20,15 +20,16 @@ public:
         return ans ; 
     }
     vector<int>ans ; 
-    void rp(TreeNode* root,int level){
+    vector<int> rp(TreeNode* root,int level){
         if(root == NULL){
-            return ;
+            return ans;
         }
         if(level == ans.size()){
             ans.push_back(root->val) ;
         }
         rp(root->right,level+1) ;
         rp(root->left,level+1) ;
+        return ans ;
     }
 
     
