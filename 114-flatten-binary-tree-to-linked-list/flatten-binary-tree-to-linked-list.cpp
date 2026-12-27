@@ -11,16 +11,27 @@
  */
 class Solution {
 public:
-    //recursive 
-    TreeNode* prev = NULL ;
+    //stack
     void flatten(TreeNode* root) {
-        if(root == NULL){
-            return ;
+        if(!root) return  ; 
+        stack<TreeNode*>st ;
+        st.push(root) ;
+        while(!st.empty()){
+            TreeNode* curr = st.top() ; 
+            st.pop() ; 
+            if(curr->right){
+                st.push(curr->right) ;
+            }
+            if(curr->left){
+                st.push(curr->left) ;
+            }
+            if(!st.empty()){
+                curr->right = st.top();
+            }
+            else{
+                curr->right = NULL ;
+            }
+            curr->left = NULL ;
         }
-        flatten(root->right) ;
-        flatten(root->left) ;
-        root->right = prev ;
-        root->left = NULL ;
-        prev = root ;
     }
 };
