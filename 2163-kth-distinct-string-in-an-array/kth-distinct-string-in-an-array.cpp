@@ -1,26 +1,21 @@
 class Solution {
 public:
-    bool isdis(vector<string>&arr,int j){
-        string t = arr[j] ;
-        for(int i = 0 ; i < arr.size() ; i++){
-            if(t == arr[i] && i != j){
-                return false ; 
-            }
-        }
-        return true ; 
-    }
     string kthDistinct(vector<string>& arr, int k) {
         string ans = "" ;
-        int flag = 0 ; 
-        for(int i = 0 ; i < arr.size() ; i++){
-            if(isdis(arr,i)){
-                flag++ ; 
+        map<string,int>mp ; 
+        for(string s : arr){
+            mp[s]++ ;
+        }
+        int flag = 0 ;
+        for(string s : arr){
+            if(mp[s] == 1){
+                flag++ ;
                 if(flag == k){
-                    ans += arr[i] ;
-                    return ans ; 
+                   ans = s ; 
+                   return ans ; 
                 }
             }
         }
-        return ans ; 
+        return ans ;
     }
 };
